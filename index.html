@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta http-equiv="X-UA-Compatible" content="IE=7">
+        <meta name="description" content="A mini dashboard application with login, stats, charts, and API integration." />
+        <meta http-equiv="refresh" content="5">
+        
+        <title>Mini Dashboard</title>
+
+        <link rel="stylesheet" href="index.css" />
+
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    </head>
+    <body>
+
+        <!-- LOGIN SCREEN -->
+
+        <div class="login-container" id="loginContainer">
+
+            <div class="login-box">
+                <h2>Dashboard Login</h2>
+
+                <input type="text" id="username" placeholder="Enter Username (admin)" />
+
+                <input type="password" id="password" placeholder="Enter Password (1234)" />
+
+                <button id="loginBtn">Login</button>
+
+                <p id="loginMessage"></p>
+            </div>
+
+        </div>
+
+        <!-- DASHBOARD -->
+
+        <div id="dashboard" class="hidden">
+
+            <nav class="navbar">
+
+                <h1 class="logo">Mini Dashboard</h1>
+
+                <div class="nav-actions">
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search Activities"
+                    />
+
+                    <button id="downloadBtn">
+                        Download Report
+                    </button>
+
+                    <button id="themeToggle" class="theme-btn">
+                        🌙
+                    </button>
+
+                </div>
+
+            </nav>
+
+            <main class="dashboard-container">
+
+                <!-- STATS -->
+
+                <section class="stats-grid">
+
+                    <div class="card">
+                        <h3>Total Users</h3>
+                        <p id="usersCount">0</p>
+                    </div>
+
+                    <div class="card">
+                        <h3>Revenue</h3>
+                        <p id="revenueCount">$0</p>
+                    </div>
+
+                    <div class="card">
+                        <h3>Orders</h3>
+                        <p id="ordersCount">0</p>
+                    </div>
+
+                    <div class="card">
+                        <h3>Growth</h3>
+                        <p id="growthCount">0%</p>
+                    </div>
+
+                </section>
+
+                <!-- CHARTS -->
+
+                <section class="chart-grid">
+
+                    <div class="chart-card">
+                        <h2>Revenue Chart</h2>
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+
+                    <div class="chart-card">
+                        <h2>Orders Overview</h2>
+                        <canvas id="ordersChart"></canvas>
+                    </div>
+
+                </section>
+
+                <!-- API DATA -->
+
+                <section class="api-section">
+
+                    <div class="api-card">
+
+                        <h2>Live Users API</h2>
+
+                        <ul id="apiUsers"></ul>
+
+                    </div>
+
+                </section>
+
+                <!-- ACTIVITY -->
+
+                <section class="activity-section">
+
+                    <div class="activity-card">
+
+                        <h2>Recent Activity</h2>
+
+                        <ul id="activityList"></ul>
+
+                    </div>
+
+                </section>
+
+            </main>
+
+        </div>
+
+        <script src="app.js"></script>
+
+    </body>
+</html>
